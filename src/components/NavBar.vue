@@ -1,6 +1,6 @@
 <template>
  <nav class="bg-green-800 text-white px-8 py-4 flex items-center justify-between shadow-lg">
-   <img src="../assets/images/logo.png" alt="logo"class="h-10">
+   <img src="../assets/tourism.png" alt="logo"class="h-10">
 
 <ul class="flex gap-8 text-sm font-medium ">
    <li> <a href="/" class="hover:text-yellow-300"> Home </a></li>
