@@ -15,44 +15,56 @@ import South from '../views/south.vue';
 const routes = [
   {
     path: '/',
+    name: 'Home',
     component: Home
   },
   {
-    path: '/About',
+    path: '/about',
+    name: 'About',
     component: About
   },
   {
     path: '/service',
+    name: 'Service',
     component: Service
   },
   {
-    path: '/Destinations',
+    path: '/destinations',
+    name: 'Destinations',
     component: Destinations
   },
   {
     path: '/kigali',
-    component:Kigali
+    name: 'Kigali',
+    component: Kigali
   },
-  
-   {
-    path: '/East',
-    component:East
+  {
+    path: '/east',
+    name: 'East',
+    component: East
   },
-  
- {
+  {
     path: '/west',
-    component:West
+    name: 'West',
+    component: West
   },
-  
- {
-    path: '/North',
-    component:North
+  {
+    path: '/north',
+    name: 'North',
+    component: North
   },
-   {
+  {
     path: '/south',
-    component:South
+    name: 'South',
+    component: South
   },
+  {
+    path: '/contact',
+    name: 'Contact',
+    component: Contact
+  }
 ]
+
  
 const router = createRouter({
   history: createWebHistory(),

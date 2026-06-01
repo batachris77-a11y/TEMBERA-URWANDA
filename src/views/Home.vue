@@ -15,10 +15,10 @@ import tourism from '../assets/tourism.png'
     <div class="absolute inset-0 bg-black/50"></div>
     <div class="relative text-center px-4">
       <h1 class="text-5xl md:text-6xl font-bold mb-4">
-        About Rwanda
+        Welcome to Rwanda
       </h1>
       <p class="text-xl text-green-300">
-        Discover the beauty, culture, and history of Rwanda
+        Discover the beauty, culture, and history of Rwanda!
       </p>
     </div>
   </section>
