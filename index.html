@@ -11,6 +11,8 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-he
 button,input,select{font:inherit}
 button{cursor:pointer}
 header{background:var(--navy);color:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand-mark{width:44px;height:44px;flex:none}
 .logo{font-size:25px;font-weight:bold}.logo span{color:var(--gold)}
 nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none}
 .nav-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -68,7 +70,15 @@ footer{text-align:center;background:var(--navy);color:#fff;padding:25px;margin-t
 </head>
 <body>
 <header>
-  <div class="logo">ISOKO <span>RYACU</span></div>
+  <a class="brand" href="#home" aria-label="ISOKO RYACU - Ahabanza">
+    <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <rect width="48" height="48" rx="12" fill="#f5bd45"/>
+      <path d="M10 21h28l-3-9H13l-3 9Z" fill="#fff" stroke="#102b50" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M12 21v16h24V21M10 21c0 3 5 3 5 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 5 3 5 0" fill="#fff" stroke="#102b50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 37V27h8v10M15 27h3" fill="none" stroke="#102b50" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <span class="logo">ISOKO <span>RYACU</span></span>
+  </a>
   <nav><a href="#home">Ahabanza</a><a href="#products" onclick="showAllProducts()">Ibicuruzwa</a><a href="#sell">Shyiraho igicuruzwa</a></nav>
   <div class="nav-actions" id="navActions"></div>
 </header>
