@@ -1,16 +1,331 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="rw">
 <head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="/logo3.jfif">
-    <link rel="stylesheet" href="/src/style.css">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TENBERA U RWANDA PROJECT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isoko Ryacu | Gura neza, gurisha byoroshye</title>
+<style>
+:root{--navy:#102b50;--blue:#183e70;--gold:#f5bd45;--green:#087b46;--bg:#f4f6fa;--text:#172033}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:#fff;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold}.logo span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none}
+.nav-actions{display:flex;gap:8px;flex-wrap:wrap}
+.nav-actions button{border:1px solid #ffffff55;background:transparent;color:#fff;border-radius:7px;padding:9px 12px}
+.nav-actions .primary{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:bold}
+.hero{background:linear-gradient(120deg,#183e70,#102b50);color:#fff;text-align:center;padding:58px 6%}
+.hero h1{font-size:clamp(27px,4vw,42px);margin-bottom:10px}.hero p{margin-bottom:22px;color:#e7edf7}
+.search{max-width:700px;margin:auto;display:flex;gap:8px}.search input{flex:1;min-width:0;padding:14px;border:0;border-radius:7px}
+.search button,.gold-btn{padding:13px 20px;background:var(--gold);color:var(--navy);border:0;border-radius:7px;font-weight:bold}
+.container{padding:32px 6%;max-width:1500px;margin:auto}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:24px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{padding:10px 16px;border:1px solid #dce2eb;border-radius:22px;background:#fff;color:var(--text)}
+.filters button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.filter-price{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.filter-price input{width:150px;padding:10px;border:1px solid #dce2eb;border-radius:7px;background:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:18px}
+.product{background:#fff;border-radius:12px;padding:13px;box-shadow:0 3px 14px #102b5010;min-width:0}
+.product-image,.product-icon{width:100%;height:180px;object-fit:cover;border-radius:9px;background:#edf1f7}
+.product-icon{display:grid;place-items:center;font-size:60px}
+.product h3{margin:11px 0 3px;font-size:17px}.product small{color:#687386;display:block}
+.price{color:var(--green);font-weight:bold;margin:9px 0}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.product-actions button{border:0;border-radius:7px;padding:10px 6px;background:var(--blue);color:#fff}
+.product-actions .whatsapp{background:var(--green)}
+.empty{background:#fff;padding:30px;border-radius:10px;text-align:center;color:#687386;grid-column:1/-1}
+.sell-section{background:#fff;padding:24px;border-radius:12px;max-width:720px;margin:45px auto;box-shadow:0 3px 14px #102b5010}
+.sell-section p,.note{color:#687386;font-size:14px;margin:6px 0 15px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-grid .full{grid-column:1/-1}
+label{font-weight:bold;font-size:14px;display:block;margin:5px 0}
+input,select{width:100%;padding:12px;border:1px solid #d8deea;border-radius:7px;background:#fff}
+.primary-btn{width:100%;padding:13px;background:var(--blue);color:#fff;border:0;border-radius:7px;font-weight:bold}
+.preview{width:100%;max-height:220px;object-fit:contain;background:#f1f4f8;border-radius:8px;display:none}
+.modal{display:none;position:fixed;inset:0;z-index:1000;background:#0d1d34cc;padding:18px;overflow:auto}
+.modal.open{display:grid;place-items:center}
+.modal-card{width:min(570px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:13px;padding:22px}
+.modal-card.wide{width:min(900px,100%)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
+.close-btn{width:36px;height:36px;border:0;border-radius:50%;background:#edf1f7;font-size:20px}
+.detail-image{width:100%;height:300px;object-fit:contain;background:#f1f4f8;border-radius:10px}
+.detail-info{padding-top:14px}.detail-info h2{margin-bottom:6px}
+.detail-actions{display:flex;gap:10px;margin-top:18px}.detail-actions button{flex:1;padding:13px;border:0;border-radius:7px;color:#fff;background:var(--green)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1;padding:10px;border:1px solid #ddd;background:#f7f9fc;border-radius:6px}.tabs button.active{background:var(--blue);color:#fff}
+.dashboard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#eef2f8;border-radius:8px;padding:14px;text-align:center}.stat strong{display:block;color:var(--green);font-size:22px}
+.dashboard-list{display:grid;gap:10px}.dashboard-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:12px;border:1px solid #e7eaf0;border-radius:8px;padding:10px}
+.dashboard-row img,.dashboard-row .row-image{width:70px;height:70px;object-fit:cover;border-radius:6px;background:#eef2f8;display:grid;place-items:center}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}.row-actions button{border:0;border-radius:5px;padding:8px 10px}
+.approve-btn{background:#167b4b;color:#fff}.reject-btn,.delete-btn{background:#ffe7e7;color:#a12626}
+.status{display:inline-block;margin-top:5px;border-radius:20px;padding:3px 8px;font-size:12px}.approved{background:#def5e8;color:#167b4b}.pending{background:#fff3cd;color:#745b00}.rejected{background:#ffe7e7;color:#a12626}
+footer{text-align:center;background:var(--navy);color:#fff;padding:25px;margin-top:35px}
+@media(max-width:650px){header{justify-content:center;text-align:center}nav{justify-content:center}.hero{padding:42px 5%}.container{padding:25px 4%}.form-grid,.dashboard-stats{grid-template-columns:1fr}.dashboard-row{grid-template-columns:55px 1fr}.dashboard-row img,.dashboard-row .row-image{width:55px;height:55px}.row-actions{grid-column:1/-1}.search{flex-direction:column}.detail-image{height:220px}}
+</style>
 </head>
 <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-    
+<header>
+  <div class="logo">ISOKO <span>RYACU</span></div>
+  <nav><a href="#home">Ahabanza</a><a href="#products" onclick="showAllProducts()">Ibicuruzwa</a><a href="#sell">Shyiraho igicuruzwa</a></nav>
+  <div class="nav-actions" id="navActions"></div>
+</header>
+
+<section class="hero" id="home">
+  <h1>Gura neza. Gurisha byoroshye.</h1>
+  <p>Reba ibicuruzwa, ugereranye ibiciro, uvugane n'umucuruzi kuri WhatsApp.</p>
+  <div class="search">
+    <input id="searchInput" type="search" placeholder="Shakisha igicuruzwa cyangwa icyiciro...">
+    <button onclick="renderProducts()">Shakisha</button>
+  </div>
+</section>
+
+<main class="container" id="products">
+  <div class="section-heading"><h2>Ibicuruzwa byacu</h2><span id="productCount"></span></div>
+  <div class="filters" id="categoryFilters">
+    <button class="active" data-category="All">Byose</button>
+    <button data-category="Imyenda">Imyenda</button>
+    <button data-category="Electronics">Electronics</button>
+    <button data-category="Ibiribwa">Ibiribwa</button>
+    <button data-category="Home">Mu rugo</button>
+    <button data-category="Beauty">Beauty</button>
+    <button data-category="School supplies">Ibikoresho by'ishuri</button>
+  </div>
+  <div class="filter-price">
+    <label for="maxPrice">Igiciro ntarengwa (RWF):</label>
+    <input id="maxPrice" type="number" min="0" placeholder="Urugero: 50000">
+    <button class="gold-btn" onclick="renderProducts()">Shungura</button>
+    <button onclick="document.getElementById('maxPrice').value='';renderProducts()">Siba filter</button>
+  </div>
+  <div class="products" id="productList"></div>
+
+  <section class="sell-section" id="sell">
+    <h2>Shyira igicuruzwa ku isoko</h2>
+    <p>Ugomba kwinjira nka mucuruzi. Igicuruzwa gishya kibanza kugenzurwa na Admin mbere yo kugaragara ku bantu bose.</p>
+    <form id="productForm" class="form-grid">
+      <div class="full"><label for="productName">Izina ry'igicuruzwa</label><input id="productName" required maxlength="70" placeholder="Urugero: Inkweto nshya"></div>
+      <div><label for="productCategory">Icyiciro</label><select id="productCategory" required>
+        <option value="">Hitamo icyiciro</option><option>Imyenda</option><option>Electronics</option><option>Ibiribwa</option><option>Home</option><option>Beauty</option><option>School supplies</option>
+      </select></div>
+      <div><label for="productPrice">Igiciro (RWF)</label><input id="productPrice" type="number" min="1" required placeholder="Urugero: 15000"></div>
+      <div><label for="productStock">Umubare w'ibibitse (Stock)</label><input id="productStock" type="number" min="0" required placeholder="Urugero: 10"></div>
+      <div><label for="productLocation">Aho igicuruzwa kiri</label><input id="productLocation" required placeholder="Urugero: Rubavu"></div>
+      <div><label for="productSeller">Izina ry'umucuruzi</label><input id="productSeller" required placeholder="Izina ryawe"></div>
+      <div class="full"><label for="productPhone">Nimero ya WhatsApp (Rwanda)</label><input id="productPhone" type="tel" required placeholder="078XXXXXXX"></div>
+      <div class="full"><label for="productImage">Ifoto y'igicuruzwa</label><input id="productImage" type="file" accept="image/*" required><img id="imagePreview" class="preview" alt="Ifoto wahisemo"></div>
+      <button class="primary-btn full" type="submit">Ohereza igicuruzwa</button>
+    </form>
+  </section>
+</main>
+
+<div class="modal" id="authModal"><div class="modal-card">
+  <div class="modal-header"><h2>Konti yawe</h2><button class="close-btn" onclick="closeModal('authModal')">×</button></div>
+  <div class="tabs"><button class="active" id="loginTab" onclick="showAuthTab('login')">Injira</button><button id="registerTab" onclick="showAuthTab('register')">Fungura konti</button></div>
+  <form id="authForm" class="form-grid">
+    <input class="full" id="authName" placeholder="Amazina yawe">
+    <input class="full" type="email" id="authEmail" placeholder="Imeyili" required>
+    <input class="full" type="password" id="authPassword" placeholder="Ijambo ry'ibanga" minlength="6" required>
+    <select class="full" id="authRole"><option value="buyer">Umuguzi</option><option value="seller">Umucuruzi</option></select>
+    <button class="primary-btn full" type="submit" id="authSubmit">Injira</button>
+  </form>
+  <p class="note">Iyi ni verisiyo yo kwiga ikoresha browser. Ntukoreshe ijambo ry'ibanga ryawe risanzwe.</p>
+</div></div>
+
+<div class="modal" id="detailModal"><div class="modal-card">
+  <div class="modal-header"><h2>Amakuru y'igicuruzwa</h2><button class="close-btn" onclick="closeModal('detailModal')">×</button></div>
+  <div id="detailContent"></div>
+</div></div>
+
+<div class="modal" id="sellerModal"><div class="modal-card wide">
+  <div class="modal-header"><h2>Seller Dashboard</h2><button class="close-btn" onclick="closeModal('sellerModal')">×</button></div>
+  <div class="dashboard-stats" id="sellerStats"></div><h3>Ibicuruzwa byawe</h3><div class="dashboard-list" id="sellerList"></div>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="modal-card wide">
+  <div class="modal-header"><h2>Admin Dashboard</h2><button class="close-btn" onclick="closeModal('adminModal')">×</button></div>
+  <div class="dashboard-stats" id="adminStats"></div><div class="dashboard-list" id="adminList"></div>
+</div></div>
+
+<footer><h3>ISOKO RYACU</h3><p>Gura neza. Gurisha byoroshye.</p><p>© 2026 Isoko Ryacu</p></footer>
+
+<script>
+const seedProducts=[
+ {id:"p1",name:"Ishati nziza",category:"Imyenda",price:8000,stock:20,location:"Kigali",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",icon:"👕",seller:"Sawa Fashion",phone:"0796048805",status:"approved",owner:"demo"},
+ {id:"p2",name:"Headphones",category:"Electronics",price:12000,stock:8,location:"Musanze",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80",icon:"🎧",seller:"Tech Rwanda",phone:"0796048805",status:"approved",owner:"demo"},
+ {id:"p3",name:"Imbuto",category:"Ibiribwa",price:3000,stock:35,location:"Rubavu",image:"https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80",icon:"🍎",seller:"Fresh Market",phone:"0796048805",status:"approved",owner:"demo"},
+ {id:"p4",name:"Intebe",category:"Home",price:25000,stock:12,location:"Kigali",image:"https://images.unsplash.com/photo-1598300056393-4aac492f4344?auto=format&fit=crop&w=700&q=80",icon:"🪑",seller:"Kigali Home",phone:"0796048805",status:"approved",owner:"demo"},
+ {id:"p5",name:"Isakoshi y'ishuri",category:"School supplies",price:12000,stock:15,location:"Rubavu",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",icon:"🎒",seller:"School Shop",phone:"0796048805",status:"approved",owner:"demo"},
+ {id:"p6",name:"Body lotion",category:"Beauty",price:7000,stock:18,location:"Musanze",image:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80",icon:"🧴",seller:"Beauty Rwanda",phone:"0796048805",status:"approved",owner:"demo"}
+];
+let products=JSON.parse(localStorage.getItem("isokoProducts"));
+if(!Array.isArray(products)||products.length===0){products=seedProducts;saveProducts()}
+else{
+ let changed=false;
+ products.forEach(p=>{
+  const seed=seedProducts.find(item=>item.id===p.id);
+  if(seed){
+   if(p.image!==seed.image){p.image=seed.image;changed=true}
+   if(p.phone!==seed.phone){p.phone=seed.phone;changed=true}
+   if(p.stock===undefined||p.stock===null||p.stock===""){p.stock=seed.stock;changed=true}
+  }else if(p.stock===undefined||p.stock===null||p.stock===""){p.stock=0;changed=true}
+ });
+ if(changed)saveProducts();
+}
+let users=JSON.parse(localStorage.getItem("isokoUsers"))||[];
+let currentUser=JSON.parse(localStorage.getItem("isokoCurrentUser"))||null;
+let selectedCategory="All",authMode="login";
+
+function saveProducts(){localStorage.setItem("isokoProducts",JSON.stringify(products))}
+function saveUsers(){localStorage.setItem("isokoUsers",JSON.stringify(users))}
+function openModal(id){document.getElementById(id).classList.add("open")}
+function closeModal(id){document.getElementById(id).classList.remove("open")}
+function setUser(u){currentUser=u;localStorage.setItem("isokoCurrentUser",JSON.stringify(u));renderNav()}
+function requireLogin(){if(!currentUser){showAuthTab("login");openModal("authModal");return false}return true}
+function renderNav(){
+ const n=document.getElementById("navActions");n.replaceChildren();
+ if(!currentUser){
+  const a=document.createElement("button");a.textContent="Injira";a.onclick=()=>{showAuthTab("login");openModal("authModal")};
+  const b=document.createElement("button");b.textContent="Fungura konti";b.className="primary";b.onclick=()=>{showAuthTab("register");openModal("authModal")};n.append(a,b);return;
+ }
+ const hello=document.createElement("span");hello.textContent="Muraho, "+currentUser.name;n.append(hello);
+ if(currentUser.role==="seller"){const b=document.createElement("button");b.textContent="Dashboard";b.onclick=openSellerDashboard;n.append(b)}
+ if(currentUser.role==="admin"){const b=document.createElement("button");b.textContent="Admin";b.onclick=openAdminDashboard;n.append(b)}
+ const out=document.createElement("button");out.textContent="Sohoka";out.onclick=()=>{localStorage.removeItem("isokoCurrentUser");currentUser=null;renderNav()};n.append(out);
+}
+function showAuthTab(mode){
+ authMode=mode;document.getElementById("loginTab").classList.toggle("active",mode==="login");
+ document.getElementById("registerTab").classList.toggle("active",mode==="register");
+ document.getElementById("authName").style.display=mode==="register"?"block":"none";
+ document.getElementById("authRole").style.display=mode==="register"?"block":"none";
+ document.getElementById("authSubmit").textContent=mode==="login"?"Injira":"Fungura konti";
+}
+document.getElementById("authForm").addEventListener("submit",function(e){
+ e.preventDefault();const email=document.getElementById("authEmail").value.trim().toLowerCase();
+ const password=document.getElementById("authPassword").value;
+ if(email==="admin@isoko.rw"&&password==="admin123"){setUser({id:"admin",name:"Admin",email,role:"admin"});closeModal("authModal");this.reset();openAdminDashboard();return}
+ if(authMode==="register"){
+  if(users.some(u=>u.email===email)){alert("Iyi email isanzwe ifite konti.");return}
+  const u={id:"u"+Date.now(),name:document.getElementById("authName").value.trim(),email,password,role:document.getElementById("authRole").value};
+  users.push(u);saveUsers();setUser({id:u.id,name:u.name,email:u.email,role:u.role});alert("Konti yafunguwe neza.");
+ }else{
+  const u=users.find(x=>x.email===email&&x.password===password);
+  if(!u){alert("Email cyangwa ijambo ry'ibanga si byo.");return}
+  setUser({id:u.id,name:u.name,email:u.email,role:u.role});
+ }
+ closeModal("authModal");this.reset();showAuthTab("login");
+});
+function renderProducts(){
+ const list=document.getElementById("productList");const search=document.getElementById("searchInput").value.trim().toLowerCase();
+ const max=Number(document.getElementById("maxPrice").value)||Infinity;list.replaceChildren();
+ const filtered=products.filter(p=>p.status==="approved"&&(selectedCategory==="All"||p.category===selectedCategory)&&
+ (p.name+" "+p.category+" "+p.location).toLowerCase().includes(search)&&Number(p.price)<=max);
+ document.getElementById("productCount").textContent=filtered.length+" products";
+ if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Nta bicuruzwa bihuye n'ibyo washakishije.";list.appendChild(empty);return}
+ filtered.forEach(p=>{
+  const card=document.createElement("article");card.className="product";
+  if(p.image){const img=document.createElement("img");img.className="product-image";img.src=p.image;img.alt=p.name;img.onerror=()=>{const icon=document.createElement("div");icon.className="product-icon";icon.textContent=p.icon||"📦";img.replaceWith(icon)};card.appendChild(img)}
+  else{const icon=document.createElement("div");icon.className="product-icon";icon.textContent=p.icon||"📦";card.appendChild(icon)}
+  const name=document.createElement("h3");name.textContent=p.name;
+  const cat=document.createElement("small");cat.textContent=p.category;
+  const price=document.createElement("p");price.className="price";price.textContent=Number(p.price).toLocaleString("en-US")+" RWF";
+  const loc=document.createElement("small");loc.textContent="📍 "+p.location;
+  const stock=document.createElement("small");stock.textContent="Stock: "+Number(p.stock||0)+" ibibitse";
+  const actions=document.createElement("div");actions.className="product-actions";
+  const detail=document.createElement("button");detail.textContent="Reba birambuye";detail.onclick=()=>showDetails(p);
+  const wa=document.createElement("button");wa.className="whatsapp";wa.textContent="WhatsApp";wa.onclick=()=>contactWhatsApp(p);
+  actions.append(detail,wa);card.append(name,cat,price,loc,stock,actions);list.appendChild(card);
+ });
+}
+function filterCategory(category,button){
+ selectedCategory=category;document.querySelectorAll("#categoryFilters button").forEach(b=>b.classList.toggle("active",b===button));renderProducts();
+}
+function showAllProducts(){
+ selectedCategory="All";
+ document.getElementById("searchInput").value="";
+ document.getElementById("maxPrice").value="";
+ document.querySelectorAll("#categoryFilters button").forEach(b=>b.classList.toggle("active",b.dataset.category==="All"));
+ renderProducts();
+ document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+document.querySelectorAll("#categoryFilters button").forEach(b=>b.addEventListener("click",()=>filterCategory(b.dataset.category,b)));
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+function showDetails(p){
+ const box=document.getElementById("detailContent");box.replaceChildren();
+ if(p.image){const img=document.createElement("img");img.src=p.image;img.className="detail-image";img.alt=p.name;img.onerror=()=>{const icon=document.createElement("div");icon.className="product-icon";icon.textContent=p.icon||"📦";img.replaceWith(icon)};box.appendChild(img)}
+ else{const icon=document.createElement("div");icon.className="product-icon";icon.textContent=p.icon||"📦";box.appendChild(icon)}
+ const info=document.createElement("div");info.className="detail-info";
+ const h=document.createElement("h2");h.textContent=p.name;
+ const price=document.createElement("p");price.className="price";price.textContent=Number(p.price).toLocaleString("en-US")+" RWF";
+ const seller=document.createElement("p");seller.textContent="Umucuruzi: "+(p.seller||"Ntabwo yanditswe");
+ const location=document.createElement("p");location.textContent="Aho kiri: "+p.location;
+ const cat=document.createElement("p");cat.textContent="Icyiciro: "+p.category;
+ const stock=document.createElement("p");stock.textContent="Stock: "+Number(p.stock||0)+" ibibitse";
+ const phone=document.createElement("p");phone.textContent="WhatsApp: "+(p.phone||"Nta nimero");
+ const actions=document.createElement("div");actions.className="detail-actions";
+ const wa=document.createElement("button");wa.textContent="Gura kuri WhatsApp";wa.onclick=()=>contactWhatsApp(p);
+ actions.appendChild(wa);info.append(h,price,seller,location,cat,stock,phone,actions);box.appendChild(info);openModal("detailModal");
+}
+function contactWhatsApp(p){
+ let number=String(p.phone||"").replace(/\D/g,"");
+ if(number.startsWith("0"))number="250"+number.slice(1);
+ if(!/^2507\d{8}$/.test(number)){alert("Umucuruzi ntarashyiraho nimero ya WhatsApp yemewe.");return}
+ const message=encodeURIComponent("Muraho! Nabonye "+p.name+" kuri ISOKO RYACU. Igiciro ni "+Number(p.price).toLocaleString("en-US")+" RWF. Ese kiracyahari?");
+ window.open("https://wa.me/"+number+"?text="+message,"_blank","noopener");
+}
+let selectedImage="";
+document.getElementById("productImage").addEventListener("change",function(){
+ const file=this.files[0],preview=document.getElementById("imagePreview");selectedImage="";
+ if(!file){preview.style.display="none";return}
+ if(!file.type.startsWith("image/")){alert("Hitamo ifoto gusa.");this.value="";return}
+ if(file.size>700*1024){alert("Ifoto irengeje 700 KB. Yigabanye mbere yo kuyishyiraho.");this.value="";return}
+ const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;preview.src=selectedImage;preview.style.display="block"};reader.readAsDataURL(file);
+});
+document.getElementById("productForm").addEventListener("submit",function(e){
+ e.preventDefault();if(!requireLogin())return;
+ if(currentUser.role!=="seller"&&currentUser.role!=="admin"){alert("Konti yawe ni iy'umuguzi. Fungura konti y'umucuruzi kugira ngo ushyireho ibicuruzwa.");return}
+ const phone=document.getElementById("productPhone").value.trim();
+ let normalized=phone.replace(/\s|-/g,"");if(normalized.startsWith("+"))normalized=normalized.slice(1);
+ if(normalized.startsWith("0"))normalized="250"+normalized.slice(1);
+ if(!/^2507\d{8}$/.test(normalized)){alert("Andika nimero yo mu Rwanda. Urugero: 0781234567 cyangwa 250781234567.");return}
+ if(!selectedImage){alert("Banza uhitemo ifoto y'igicuruzwa.");return}
+ const stock=Number(document.getElementById("productStock").value);
+ if(!Number.isInteger(stock)||stock<0){alert("Umubare wa Stock ugomba kuba ari umubare wuzuye utari munsi ya 0.");return}
+ const p={id:"p"+Date.now(),name:document.getElementById("productName").value.trim(),category:document.getElementById("productCategory").value,
+ price:Number(document.getElementById("productPrice").value),stock,location:document.getElementById("productLocation").value.trim(),
+ seller:document.getElementById("productSeller").value.trim(),phone:normalized,image:selectedImage,status:"pending",owner:currentUser.id};
+ products.unshift(p);saveProducts();this.reset();selectedImage="";document.getElementById("imagePreview").style.display="none";renderProducts();
+ alert("Igicuruzwa cyoherejwe. Admin azabanza kukigenzura mbere y'uko kigaragara ku isoko.");
+});
+function dashboardRow(p,admin){
+ const row=document.createElement("div");row.className="dashboard-row";
+ if(p.image){const img=document.createElement("img");img.src=p.image;img.alt=p.name;img.onerror=()=>{const icon=document.createElement("div");icon.className="row-image";icon.textContent=p.icon||"📦";img.replaceWith(icon)};row.appendChild(img)}
+ else{const icon=document.createElement("div");icon.className="row-image";icon.textContent=p.icon||"📦";row.appendChild(icon)}
+ const info=document.createElement("div");const name=document.createElement("strong");name.textContent=p.name;
+ const details=document.createElement("div");details.textContent=Number(p.price).toLocaleString("en-US")+" RWF · "+p.location+" · Stock: "+Number(p.stock||0);
+ const status=document.createElement("span");status.className="status "+p.status;status.textContent=p.status;
+ info.append(name,details,status);row.appendChild(info);
+ const actions=document.createElement("div");actions.className="row-actions";
+ if(admin&&p.status!=="approved"){const ok=document.createElement("button");ok.className="approve-btn";ok.textContent="Emeza";ok.onclick=()=>changeStatus(p.id,"approved");actions.appendChild(ok)}
+ if(admin&&p.status!=="rejected"){const no=document.createElement("button");no.className="reject-btn";no.textContent="Hakana";no.onclick=()=>changeStatus(p.id,"rejected");actions.appendChild(no)}
+ if(admin||p.owner===currentUser.id){const del=document.createElement("button");del.className="delete-btn";del.textContent="Siba";del.onclick=()=>deleteProduct(p.id);actions.appendChild(del)}
+ row.appendChild(actions);return row;
+}
+function openSellerDashboard(){
+ if(!requireLogin()||currentUser.role!=="seller")return;
+ const mine=products.filter(p=>p.owner===currentUser.id);
+ document.getElementById("sellerStats").innerHTML=`<div class="stat"><strong>${mine.length}</strong>Byose</div><div class="stat"><strong>${mine.filter(p=>p.status==="approved").length}</strong>Byemejwe</div><div class="stat"><strong>${mine.filter(p=>p.status==="pending").length}</strong>Bitegereje</div>`;
+ const list=document.getElementById("sellerList");list.replaceChildren();if(!mine.length)list.textContent="Nta bicuruzwa ufite.";else mine.forEach(p=>list.appendChild(dashboardRow(p,false)));openModal("sellerModal");
+}
+function openAdminDashboard(){
+ if(!requireLogin()||currentUser.role!=="admin")return;
+ document.getElementById("adminStats").innerHTML=`<div class="stat"><strong>${products.length}</strong>Byose</div><div class="stat"><strong>${products.filter(p=>p.status==="approved").length}</strong>Byemejwe</div><div class="stat"><strong>${products.filter(p=>p.status==="pending").length}</strong>Bitegereje</div>`;
+ const list=document.getElementById("adminList");list.replaceChildren();products.forEach(p=>list.appendChild(dashboardRow(p,true)));openModal("adminModal");
+}
+function changeStatus(id,status){const p=products.find(x=>x.id===id);if(p){p.status=status;saveProducts();renderProducts();openAdminDashboard()}}
+function deleteProduct(id){if(!confirm("Urashaka gusiba iki gicuruzwa?"))return;products=products.filter(p=>p.id!==id);saveProducts();renderProducts();if(currentUser.role==="admin")openAdminDashboard();else openSellerDashboard()}
+renderNav();showAuthTab("login");renderProducts();
+</script>
 </body>
 </html>
